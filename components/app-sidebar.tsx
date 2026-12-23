@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, FileText, Folder, House, Mail } from "lucide-react";
+import { ChevronRight, Folder, House } from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
@@ -127,19 +127,20 @@ export function AppSidebar({ companies }: { companies: NavCompany[] }) {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <a href={site.cv}>
-                <FileText />
-                <span>Download CV</span>
-              </a>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <a href={`mailto:${site.email}`}>
-                <Mail />
-                <span>Get in touch</span>
-              </a>
+            <SidebarMenuButton
+              asChild
+              size="lg"
+              isActive={pathname === "/about"}
+            >
+              <Link href="/about" onClick={() => setOpenMobile(false)}>
+                <span
+                  aria-hidden
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-medium text-primary-foreground"
+                >
+                  {site.initials}
+                </span>
+                <span>About me</span>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Keep the development badge away from the sidebar avatar.
+  devIndicators: { position: "bottom-right" },
   // Pages read the content folder, so it has to be part of the deployment.
   outputFileTracingIncludes: {
     "/projects/\\[company\\]/\\[project\\]": ["./content/**/*"],

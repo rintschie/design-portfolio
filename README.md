@@ -59,9 +59,9 @@ Create `content/<company>/company.json`:
 
 `role` and `period` are optional.
 
-## Contact details
+## Name and introduction
 
-Name, email, phone and the CV link are in `lib/site.ts`. The CV is `public/documents/cv-patrick-rintsch.pdf`.
+Your name, initials and the site description are in `lib/site.ts`. The About page is `app/about/page.tsx`.
 
 ## Original site
 

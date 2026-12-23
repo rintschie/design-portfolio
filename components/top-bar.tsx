@@ -12,6 +12,11 @@ import {
 } from "@/components/ui/breadcrumb";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
+const PAGES: Record<string, string> = {
+  "/": "Overview",
+  "/about": "About me",
+};
+
 export function TopBar({ companies }: { companies: NavCompany[] }) {
   const pathname = usePathname();
   const company = companies.find((c) =>
@@ -39,7 +44,7 @@ export function TopBar({ companies }: { companies: NavCompany[] }) {
           ) : (
             <BreadcrumbItem>
               <BreadcrumbPage>
-                {pathname === "/" ? "Overview" : "Page not found"}
+                {PAGES[pathname] ?? "Page not found"}
               </BreadcrumbPage>
             </BreadcrumbItem>
           )}
